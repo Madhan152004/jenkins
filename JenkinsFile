@@ -1,0 +1,33 @@
+pipeline{
+    agent any
+    stages{
+        stage("workspace"){
+            steps{
+               sh """
+                    echo "Hello" > file.txt
+                    ls
+                    cat file.txt
+                    
+                
+               """
+               stash name: "Madhan", includes: "file.txt"
+               
+               archiveArtifacts artifacts: "file.txt"
+            }
+        }
+
+        stage("Failed stage"){
+            steps{
+                sh """
+                    echo "failed"
+                """
+            }
+        }
+
+        stage("Untash"){
+            steps{
+              sh cat "file.txt"
+            }
+        }
+    }
+}
