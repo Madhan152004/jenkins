@@ -26,7 +26,7 @@ pipeline{
 
         stage("Untash"){
             steps{
-              sh cat "file.txt"
+              sh "cat file.txt"
             }
         }
     }
